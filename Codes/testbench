@@ -1,0 +1,57 @@
+`timescale 1ns / 1ps
+
+module tb_procedural_counter;
+
+    reg clk;
+    reg rst;
+    reg dir;
+    reg load;
+    reg [3:0] in;
+    wire [3:0] out;
+
+    procedural_counter uut (
+        .clk(clk),
+        .rst(rst),
+        .dir(dir),
+        .load(load),
+        .in(in),
+        .out(out)
+    );
+
+    always #10 clk = ~clk;
+
+    initial begin
+        clk = 0;
+        rst = 1; 
+        dir = 1; 
+        load = 0;
+        in = 4'b0000;
+
+        #40;
+        rst = 0; 
+        
+        #80; 
+
+        @(posedge clk);
+        in = 4'b1010; 
+        load = 1;     
+        
+        @(posedge clk);
+        load = 0;     
+
+        @(posedge clk);
+        dir = 0;      
+        
+        #80;          
+
+        @(posedge clk);
+        rst = 1;       
+        
+        @(posedge clk);
+        rst = 0;       
+
+        #40;
+        $finish;       
+    end
+
+endmodule
